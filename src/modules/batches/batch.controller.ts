@@ -1,0 +1,13 @@
+import type { RequestHandler } from 'express';
+import { z } from 'zod';
+import * as s from './batch.service.js';
+import { batchBody, listQuery } from './batch.validation.js';
+import { oid } from '../../utils/http.js';
+const h = (fn: (req: any, op: string) => Promise<unknown>): RequestHandler => async (req, res) => { res.json({ success: true, data: await fn(req, res.locals.user?.id) }); };
+export const list: RequestHandler = async (req, res) => { res.json({ success: true, ...(await s.list(listQuery.parse(req.query))) }); };
+export const get = h((r) => s.get(oid.parse(r.params.id)));
+export const create = h((r, op) => s.create(batchBody.parse(r.body), op));
+export const update = h((r, op) => s.update(oid.parse(r.params.id), batchBody.partial().parse(r.body), op));
+export const remove = h((r, op) => s.remove(oid.parse(r.params.id), op));
+export const status = h((r, op) => s.setStatus(oid.parse(r.params.id), z.enum(['dispatched', 'delivered', 'cancelled']).parse(r.body.status), op));
+export const orders = h((r, op) => s.orders(oid.parse(r.params.id), op));
