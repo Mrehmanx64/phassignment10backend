@@ -12,3 +12,4 @@ export const stats = h(() => s.stats());
 export const operatorStats = h((_r, id) => s.operatorStats(id));
 export const operatorBatches = h((_r, id) => s.operatorBatches(id));
 export const operatorOrders = h((_r, id) => s.operatorOrders(id));
+export const crops = h(() => s.crops());

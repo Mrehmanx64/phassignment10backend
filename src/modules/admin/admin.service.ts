@@ -4,11 +4,13 @@ import { Batch } from '../batches/batch.model.js';
 import { Order } from '../orders/order.model.js';
 import { Payment } from '../payments/payment.model.js';
 import { full, view } from '../batches/batch.service.js';
+import { Crop } from '../crops/crop.model.js';
 const lookup = (from: string, localField: string, as: string): any[] => [{ $lookup: { from, localField, foreignField: '_id', as } }, { $unwind: `$${as}` }];
 // one amount per paid order, so refunds and duplicate payments are not counted
 const revenue: any[] = [{ $match: { status: 'VALID' } }, { $group: { _id: '$orderId', amount: { $first: '$amount' } } }, ...lookup('orders', '_id', 'o'), { $match: { 'o.paymentStatus': 'paid' } }];
 export const batches = async () => (await full(Batch.find().sort({ createdAt: -1 }))).map(view);
-export const payments = () => Payment.find().select('-gatewayResponse').populate({ path: 'buyerId', model: 'User', select: 'name email' }).sort({ createdAt: -1 });
+export const payments = () => Payment.find().select('orderId buyerId transactionId amount status createdAt gatewayResponse.card_type').populate({ path: 'buyerId', model: 'User', select: 'name email' }).populate({ path: 'orderId', model: 'Order', select: 'batchId', populate: { path: 'batchId', model: 'Batch', select: 'operatorId cropId', populate: [{ path: 'operatorId', model: 'User', select: 'farmName' }, { path: 'cropId', model: 'Crop', select: 'name' }] } }).sort({ createdAt: -1 });
+export const crops = () => Crop.find().sort('name');
 export async function stats() {
   const [roles, pending, totalBatches, total, byCategory, ordersByMonth] = await Promise.all([
     User.aggregate([{ $group: { _id: '$role', count: { $sum: 1 } } }]),
