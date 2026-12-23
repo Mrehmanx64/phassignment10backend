@@ -8,6 +8,7 @@ export const full = (q: any) => q.populate('cropId', 'name category').populate('
 export const view = (b: any) => { const { _id, cropId, operatorId, images, __v, ...rest } = b.toObject(); return { ...rest, id: String(_id), cropId: cropId?._id, cropName: cropId?.name, category: cropId?.category, farmName: operatorId?.farmName, operatorName: operatorId?.name, images, image: images[0] }; };
 export async function list(q: any) {
   const and: any[] = [{ status: 'open' }];
+  if (q.available) and.push({ availableKg: { $gt: 0 } });
   if (q.district) and.push({ district: q.district });
   if (q.category) and.push({ cropId: { $in: await Crop.distinct('_id', { category: q.category }) } });
   if (q.search) { const rx = new RegExp(q.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); and.push({ $or: [{ title: rx }, { variety: rx }, { cropId: { $in: await Crop.distinct('_id', { name: rx }) } }] }); }
