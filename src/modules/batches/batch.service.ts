@@ -3,9 +3,9 @@ import { Batch } from './batch.model.js';
 import { Crop } from '../crops/crop.model.js';
 import { Order } from '../orders/order.model.js';
 import { fail } from '../../utils/http.js';
-const full = (q: any) => q.populate('cropId', 'name category').populate('operatorId', 'name farmName');
+export const full = (q: any) => q.populate('cropId', 'name category').populate('operatorId', 'name farmName');
 // shape expected by the frontend Batch type
-const view = (b: any) => { const { _id, cropId, operatorId, images, __v, ...rest } = b.toObject(); return { ...rest, id: String(_id), cropId: cropId?._id, cropName: cropId?.name, category: cropId?.category, farmName: operatorId?.farmName, operatorName: operatorId?.name, images, image: images[0] }; };
+export const view = (b: any) => { const { _id, cropId, operatorId, images, __v, ...rest } = b.toObject(); return { ...rest, id: String(_id), cropId: cropId?._id, cropName: cropId?.name, category: cropId?.category, farmName: operatorId?.farmName, operatorName: operatorId?.name, images, image: images[0] }; };
 export async function list(q: any) {
   const and: any[] = [{ status: 'open' }];
   if (q.district) and.push({ district: q.district });
