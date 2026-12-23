@@ -10,6 +10,7 @@ import { batches } from './modules/batches/batch.route.js';
 import { orders } from './modules/orders/order.route.js';
 import { payments } from './modules/payments/payment.route.js';
 import { onError } from './middleware/error.js';
+import { ai } from './modules/ai/ai.route.js';
 import { users } from './modules/users/user.route.js';
 import { admin, operator } from './modules/admin/admin.route.js';
 export const app = express();
@@ -20,6 +21,7 @@ app.use(express.json({ limit: '50kb' }), express.urlencoded({ extended: false, l
 app.get('/api/health', (_q, res) => { res.json({ success: true }); });
 app.use('/api/orders', rateLimit({ windowMs: 60_000, limit: 30 }), orders);
 app.use('/api/crops', crops);
+app.use('/api/ai', rateLimit({ windowMs: 60_000, limit: 10 }), ai);
 app.use('/api/users', users);
 app.use('/api/admin', admin);
 app.use('/api/operator', operator);
