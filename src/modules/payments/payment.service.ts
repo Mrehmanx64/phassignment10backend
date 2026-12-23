@@ -38,4 +38,4 @@ export async function unpaid(tranId: string, status: 'FAILED' | 'CANCELLED') {
   if (o) await Payment.updateOne({ transactionId: tranId }, { $setOnInsert: { ...base(o, tranId), status } }, { upsert: true });
   return `${status === 'FAILED' ? 'fail' : 'cancel'}?batchId=${o?.batchId ?? ''}`;
 }
-export const mine = (id: string) => Payment.find({ buyerId: id }).select('-gatewayResponse').sort({ createdAt: -1 });
+export const mine = (id: string) => Payment.find({ buyerId: id }).select('orderId transactionId amount status createdAt gatewayResponse.card_type').populate({ path: 'orderId', model: 'Order', select: 'batchId', populate: { path: 'batchId', model: 'Batch', select: 'title' } }).sort({ createdAt: -1 });

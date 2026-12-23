@@ -9,4 +9,4 @@ export async function create(d: any, user: any) {
   const order = await Order.create({ ...d, buyerId: user.id, pricePerKg: b.pricePerKg, deliveryCharge: b.deliveryCharge, totalPrice: d.quantityKg * b.pricePerKg! + b.deliveryCharge! });
   return { orderId: order.id, url: await pay.init(order, user, b.title!) };
 }
-export const mine = (id: string) => Order.find({ buyerId: id }).populate('batchId', 'title images harvestDate').sort({ createdAt: -1 });
+export const mine = (id: string) => Order.find({ buyerId: id }).populate({ path: 'batchId', select: 'title images harvestDate operatorId', populate: { path: 'operatorId', select: 'farmName' } }).sort({ createdAt: -1 });
