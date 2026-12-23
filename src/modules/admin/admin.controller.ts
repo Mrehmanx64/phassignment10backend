@@ -10,3 +10,5 @@ export const batches = h(() => s.batches());
 export const payments = h(() => s.payments());
 export const stats = h(() => s.stats());
 export const operatorStats = h((_r, id) => s.operatorStats(id));
+export const operatorBatches = h((_r, id) => s.operatorBatches(id));
+export const operatorOrders = h((_r, id) => s.operatorOrders(id));

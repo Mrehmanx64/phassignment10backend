@@ -28,3 +28,5 @@ export async function operatorStats(id: string) {
     pending: { $sum: { $cond: [{ $eq: ['$status', 'pending'] }, 1, 0] } }, completed: { $sum: { $cond: [{ $eq: ['$status', 'delivered'] }, 1, 0] } } } }]);
   return { totalBatches: b?.total ?? 0, openBatches: b?.open ?? 0, totalSoldKg: o?.sold ?? 0, totalRevenue: o?.revenue ?? 0, pendingOrders: o?.pending ?? 0, completedOrders: o?.completed ?? 0 };
 }
+export const operatorBatches = async (id: string) => (await full(Batch.find({ operatorId: id }).sort({ createdAt: -1 }))).map(view);
+export const operatorOrders = async (id: string) => Order.find({ batchId: { $in: await Batch.distinct('_id', { operatorId: id }) } }).populate('buyerId', 'name').populate('batchId', 'title').sort({ createdAt: -1 });
