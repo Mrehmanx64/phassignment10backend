@@ -1,0 +1,12 @@
+import type { RequestHandler } from 'express';
+import * as s from './admin.service.js';
+import * as u from '../users/user.service.js';
+import { verifyBody } from '../users/user.validation.js';
+import { oid } from '../../utils/http.js';
+const h = (fn: (req: any, id: string) => Promise<unknown>): RequestHandler => async (req, res) => { res.json({ success: true, data: await fn(req, res.locals.user.id) }); };
+export const users = h(() => u.list());
+export const verify = h((r) => u.verify(oid.parse(r.params.id), verifyBody.parse(r.body).isVerified));
+export const batches = h(() => s.batches());
+export const payments = h(() => s.payments());
+export const stats = h(() => s.stats());
+export const operatorStats = h((_r, id) => s.operatorStats(id));

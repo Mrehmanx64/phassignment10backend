@@ -10,6 +10,8 @@ import { batches } from './modules/batches/batch.route.js';
 import { orders } from './modules/orders/order.route.js';
 import { payments } from './modules/payments/payment.route.js';
 import { onError } from './middleware/error.js';
+import { users } from './modules/users/user.route.js';
+import { admin, operator } from './modules/admin/admin.route.js';
 export const app = express();
 app.set('trust proxy', 1);
 app.use(helmet(), cors({ origin: origins, credentials: true }));
@@ -18,6 +20,9 @@ app.use(express.json({ limit: '50kb' }), express.urlencoded({ extended: false, l
 app.get('/api/health', (_q, res) => { res.json({ success: true }); });
 app.use('/api/orders', rateLimit({ windowMs: 60_000, limit: 30 }), orders);
 app.use('/api/crops', crops);
+app.use('/api/users', users);
+app.use('/api/admin', admin);
+app.use('/api/operator', operator);
 app.use('/api/batches', batches);
 app.use('/api/payments', payments);
 app.use((_q, res) => { res.status(404).json({ success: false, message: 'Not found' }); });
