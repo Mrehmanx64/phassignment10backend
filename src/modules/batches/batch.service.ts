@@ -12,9 +12,11 @@ export async function list(q: any) {
   if (q.district) and.push({ district: q.district });
   if (q.category) and.push({ cropId: { $in: await Crop.distinct('_id', { category: q.category }) } });
   if (q.search) { const rx = new RegExp(q.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); and.push({ $or: [{ title: rx }, { variety: rx }, { cropId: { $in: await Crop.distinct('_id', { name: rx }) } }] }); }
-  const sort: any = q.sort?.includes('asc') ? { pricePerKg: 1 } : q.sort?.includes('desc') ? { pricePerKg: -1 } : q.sort ? { harvestDate: 1 } : { createdAt: -1 };
-  const [rows, total] = await Promise.all([full(Batch.find({ $and: and }).sort({ ...sort, _id: 1 }).skip((q.page - 1) * q.limit).limit(q.limit)), Batch.countDocuments({ $and: and })]);
-  return { data: rows.map(view), pagination: { total, page: q.page, limit: q.limit, totalPages: Math.ceil(total / q.limit) } };
+  const sortBy: any = q.sort === 'price_asc' || q.sort === 'price-asc' ? { pricePerKg: 1 } : q.sort === 'price_desc' || q.sort === 'price-desc' ? { pricePerKg: -1 } : q.sort === 'harvest' ? { harvestDate: 1 } : { createdAt: -1 };
+  const page = Math.max(1, Number(q.page) || 1);
+  const limit = Number(q.limit) || 9;
+  const [rows, total] = await Promise.all([full(Batch.find({ $and: and }).sort({ ...sortBy, _id: 1 }).skip((page - 1) * limit).limit(limit)), Batch.countDocuments({ $and: and })]);
+  return { data: rows.map(view), pagination: { total, page, limit, totalPages: Math.ceil(total / limit) } };
 }
 export const get = async (id: string) => view((await full(Batch.findById(id))) ?? fail(404, 'Batch not found'));
 const own = async (id: string, op: string) => (await Batch.findOne({ _id: id, operatorId: op })) ?? fail(404, 'Batch not found');

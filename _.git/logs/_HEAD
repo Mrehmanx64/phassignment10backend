@@ -1,0 +1,12 @@
+0000000000000000000000000000000000000000 aad0f876d488a8782a23ffa3a853aa7de3ab570c Munna <you@example.com> 1798005839 +0000	commit (initial): chore: initialize Express TypeScript backend
+aad0f876d488a8782a23ffa3a853aa7de3ab570c 15e26b3dc77560d8a4d929af204975d6db20e568 Munna <you@example.com> 1798005839 +0000	commit: feat: add auth, crops, batches, orders and payments
+15e26b3dc77560d8a4d929af204975d6db20e568 8d606dc9940316489b5700e5fd26fe6ba13c3ed2 Munna <you@example.com> 1798012057 +0000	commit: feat: add profile endpoints
+8d606dc9940316489b5700e5fd26fe6ba13c3ed2 a7d8094a15d4c1dd25371bacf9c247f2bcd2216e Munna <you@example.com> 1798012057 +0000	commit: feat: add admin APIs and operator analytics
+a7d8094a15d4c1dd25371bacf9c247f2bcd2216e 0e5de5ec0102f300554649ab17a4999898866524 Munna <you@example.com> 1798012057 +0000	commit: feat: add Gemini harvest assistant
+0e5de5ec0102f300554649ab17a4999898866524 db62fa544e9a7321d4f98e41ce7fc159fdd70caf Munna <you@example.com> 1798012057 +0000	commit: feat: add repeatable seed and admin provisioning
+db62fa544e9a7321d4f98e41ce7fc159fdd70caf d47a926000c19b9b88987076d5e30231ea50cb00 Munna <you@example.com> 1798012057 +0000	commit: docs: add setup, API and deployment notes
+d47a926000c19b9b88987076d5e30231ea50cb00 023a59fcb7015a87baac5f85fe3492dd299d0be9 Munna <you@example.com> 1798012229 +0000	commit: feat: filter available batches
+023a59fcb7015a87baac5f85fe3492dd299d0be9 fb488be1ef5a7727a45b99c5c065c427659a1c42 Munna <you@example.com> 1798012648 +0000	commit: feat: enrich buyer order and payment history
+fb488be1ef5a7727a45b99c5c065c427659a1c42 2c56a81b303abec5140d499314bfdf6342afb437 Munna <you@example.com> 1798012798 +0000	commit: feat: add operator listings and AI description
+2c56a81b303abec5140d499314bfdf6342afb437 2ff4ba6dfb799f79d58d6f7484a713405ea252ca Munna <you@example.com> 1798015056 +0000	commit: fix: clearer duplicate and crop removal responses
+2ff4ba6dfb799f79d58d6f7484a713405ea252ca 7873a351e9a85b2f088fedf38b741f41b288b8d0 Munna <you@example.com> 1798015063 +0000	commit: feat: add admin crop list and detailed transactions
