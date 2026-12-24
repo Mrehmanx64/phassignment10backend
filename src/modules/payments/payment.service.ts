@@ -28,13 +28,13 @@ export async function success(tranId: string, valId = '') {
     const stock = o.paymentStatus === 'unpaid' && await Batch.findOneAndUpdate({ _id: o.batchId, status: 'open', availableKg: { $gte: o.quantityKg } }, { $inc: { availableKg: -o.quantityKg! } }, { session });
     await Payment.findOneAndUpdate({ transactionId: tranId }, { ...base(o, tranId), status: 'VALID', gatewayResponse: v }, { upsert: true, session });
     // a second paid attempt on an already paid order only needs a refund of that payment
-    if (o.paymentStatus === 'unpaid' || o.paymentStatus === 'failed') await o.set(stock ? { status: 'confirmed', paymentStatus: 'paid' } : { status: 'cancelled', paymentStatus: 'refund_pending' }).save({ session });
+    if (o.paymentStatus === 'unpaid') await o.set(stock ? { status: 'confirmed', paymentStatus: 'paid' } : { status: 'cancelled', paymentStatus: 'refund_pending' }).save({ session });
     result = stock ? '' : 'refund';
   });
   return `success?tranId=${tranId}${result ? '&soldOut=1' : ''}`;
 }
 export async function unpaid(tranId: string, status: 'FAILED' | 'CANCELLED') {
-  const o = await Order.findOneAndUpdate({ _id: tranId.split('-')[0], paymentStatus: 'unpaid' }, { status: 'cancelled', paymentStatus: 'failed' });
+  const o = await Order.findOneAndUpdate({ _id: tranId.split('-')[0], paymentStatus: 'unpaid', status: 'pending' }, { status: 'failed' });
   if (o) await Payment.updateOne({ transactionId: tranId }, { $setOnInsert: { ...base(o, tranId), status } }, { upsert: true });
   return `${status === 'FAILED' ? 'fail' : 'cancel'}?batchId=${o?.batchId ?? ''}`;
 }
