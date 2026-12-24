@@ -9,6 +9,9 @@ import { Payment } from '../src/modules/payments/payment.model.js';
 
 const { ADMIN_EMAIL, ADMIN_PASSWORD, SEED_PASSWORD } = process.env;
 
+// images live in the client's public folder, so store full URLs
+const asset = (path: string) => new URL(path, process.env.CLIENT_URL).href;
+
 if (!ADMIN_EMAIL || !ADMIN_PASSWORD || !SEED_PASSWORD) {
   throw new Error('Set ADMIN_EMAIL, ADMIN_PASSWORD and SEED_PASSWORD');
 }
@@ -85,7 +88,7 @@ async function seed() {
   ];
 
   const cropImages = [
-    '/images/Honey.jpg',
+    '/images/mango.jpg',
 
     '/images/Langra Mango.jpg',
 
@@ -113,7 +116,7 @@ async function seed() {
           category,
           season: 'Seasonal',
           description: `Fresh ${name}`,
-          image: cropImages[i]
+          image: asset(cropImages[i])
         }
       },
       { upsert: true, new: true }
@@ -121,36 +124,6 @@ async function seed() {
 
     crops.push(crop!);
   }
-
-  // BATCH IMAGES
-
-const batchImages = [
-    '/images/Honey.jpg',
-
-    '/images/Rajshahi Himsagar Mango lot 1.jpg',
-
-    '/images/Rajshahi Himsagar Mango lot 2.jpg',
-
-    '/images/Rajshahi Langra Mango lot 3.jpg',
-
-    '/images/Dinajpur Langra Mango lot 4.jpg',
-
-    '/images/Rajshahi Lychee lot 5.jpg',
-
-    '/images/Chapainawabganj Lychee lot 6.jpg',
-
-    '/images/Cumilla Chinigura Rice lot 7.jpg',
-
-    '/images/Rajshahi Chinigura Rice lot 8.jpg',
-
-    '/images/Dinajpur Vegetables lot 9.jpg',
-
-    '/images/Rajshahi Vegetables lot 10.jpg',
-
-    '/images/Rajshahi Honey lot 11.jpg',
-
-    '/images/Dinajpur Fish lot 12.jpg'
-  ];
 
   // BATCH DATA
 
@@ -193,7 +166,7 @@ const batchImages = [
       { title },
       {
         $set: {
-          images: [batchImages[i]]
+          images: [asset(cropImages[c])]
         },
         $setOnInsert: {
           operatorId: ops[i % 2]._id,
