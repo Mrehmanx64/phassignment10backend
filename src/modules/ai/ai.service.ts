@@ -1,11 +1,11 @@
 import { env } from '../../config/env.js';
 import { Crop } from '../crops/crop.model.js';
 import { Batch } from '../batches/batch.model.js';
-import { full, view } from '../batches/batch.service.js';
+import { view } from '../batches/batch.service.js';
 import { fail } from '../../utils/http.js';
 export async function chat(message: string) {
   const crops = await Crop.find({ isActive: true }).select('name category season -_id').lean();
-  const open = (await full(Batch.find({ status: 'open', availableKg: { $gt: 0 }, harvestDate: { $gt: new Date() } }).limit(40))).map(view)
+  const open = (await Batch.find({ status: 'open', availableKg: { $gt: 0 }, harvestDate: { $gt: new Date() } }).limit(40)).map(view)
     .map(({ title, cropName, district, pricePerKg, availableKg, minOrderKg, harvestDate, farmName }: any) => ({ title, cropName, district, pricePerKg, availableKg, minOrderKg, harvestDate, farmName }));
   const system = `You are KrishiHaat's harvest assistant for buyers in Bangladesh. Stay on produce and pre-orders. Never invent availability, prices, dates or farms: use only this data. If it is not there, say so. Plain text. Data: ${JSON.stringify({ crops, open })}`;
   return generate(system, message);

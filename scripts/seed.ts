@@ -166,11 +166,15 @@ async function seed() {
       { title },
       {
         $set: {
-          images: [asset(cropImages[c])]
+          image: asset(cropImages[c])
         },
         $setOnInsert: {
-          operatorId: ops[i % 2]._id,
+          operatorName: ops[i % 2].name,
+          operatorEmail: ops[i % 2].email,
+          farmName: ops[i % 2].farmName,
           cropId: crops[c]._id,
+          cropName: name,
+          category: names[c][1],
           description: `Grown in ${districts[c]}.`,
           district: districts[c],
           totalKg,
@@ -194,19 +198,27 @@ async function seed() {
     );
 
     const buyer = buyers[i % 5];
-    const totalPrice = qty * price + 100;
+    const totalAmount = qty * price + 100;
 
     await Order.updateOne(
       { _id },
       {
         $setOnInsert: {
-          buyerId: buyer._id,
           batchId: batch!._id,
+          batchTitle: title,
+          cropName: name,
+          image: batch!.image,
+          harvestDate: batch!.harvestDate,
+          operatorEmail: batch!.operatorEmail,
+          farmName: batch!.farmName,
+          buyerName: buyer.name,
+          buyerEmail: buyer.email,
+          tranId: `${_id}-0000`,
           quantityKg: qty,
           pricePerKg: price,
           deliveryCharge: 100,
-          totalPrice,
-          phone: '01700000000',
+          totalAmount,
+          buyerPhone: '01700000000',
           deliveryAddress: 'Mirpur 10',
           deliveryDistrict: 'Dhaka',
           status: status === 'open' ? 'confirmed' : status,
@@ -217,12 +229,16 @@ async function seed() {
     );
 
     await Payment.updateOne(
-      { transactionId: `${_id}-0000` },
+      { tranId: `${_id}-0000` },
       {
         $setOnInsert: {
           orderId: _id,
-          buyerId: buyer._id,
-          amount: totalPrice,
+          batchId: batch!._id,
+          buyerEmail: buyer.email,
+          operatorEmail: batch!.operatorEmail,
+          cropName: name,
+          valId: `seed-${i}`,
+          amount: totalAmount,
           status: 'VALID'
         }
       },
