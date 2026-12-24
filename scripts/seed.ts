@@ -7,14 +7,17 @@ import { Batch } from '../src/modules/batches/batch.model.js';
 import { Order } from '../src/modules/orders/order.model.js';
 import { Payment } from '../src/modules/payments/payment.model.js';
 
-const { ADMIN_EMAIL, ADMIN_PASSWORD, SEED_PASSWORD } = process.env;
+// demo accounts, also listed in the README; environment variables override them
+const {
+  ADMIN_EMAIL = 'admin@krishihaat.test',
+  ADMIN_PASSWORD = 'admin123',
+  OPERATOR_PASSWORD = 'barind123',
+  PENDING_PASSWORD = 'pending123',
+  BUYER_PASSWORD = 'buyer123'
+} = process.env;
 
 // images live in the client's public folder, so store full URLs
 const asset = (path: string) => new URL(path, process.env.CLIENT_URL).href;
-
-if (!ADMIN_EMAIL || !ADMIN_PASSWORD || !SEED_PASSWORD) {
-  throw new Error('Set ADMIN_EMAIL, ADMIN_PASSWORD and SEED_PASSWORD');
-}
 
 async function account(
   email: string,
@@ -60,17 +63,17 @@ async function seed() {
   const demo = (n: string) => `${n}@krishihaat.test`;
 
   const ops = [
-    await account(demo('barind'), SEED_PASSWORD!, 'Barind', 'operator', 'Rajshahi', true),
-    await account(demo('uttor'), SEED_PASSWORD!, 'Uttor', 'operator', 'Dinajpur', true)
+    await account(demo('barind'), OPERATOR_PASSWORD, 'Barind', 'operator', 'Rajshahi', true),
+    await account(demo('uttor'), OPERATOR_PASSWORD, 'Uttor', 'operator', 'Dinajpur', true)
   ];
 
-  await account(demo('pending'), SEED_PASSWORD!, 'Natun', 'operator', 'Natore');
+  await account(demo('pending'), PENDING_PASSWORD, 'Natun', 'operator', 'Natore');
 
   const buyers = [];
 
   for (let i = 1; i <= 5; i++) {
     buyers.push(
-      await account(demo(`buyer${i}`), SEED_PASSWORD!, `Buyer ${i}`, 'user', 'Dhaka')
+      await account(demo(`buyer${i}`), BUYER_PASSWORD, `Buyer ${i}`, 'user', 'Dhaka')
     );
   }
 

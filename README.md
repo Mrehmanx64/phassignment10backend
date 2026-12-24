@@ -129,4 +129,4 @@ The site must look complete with:
 - 10+ batches (some sold out, some dispatched or delivered)
 - A few paid orders
 
-Run the seed script: `npm run seed` (set ADMIN_EMAIL, ADMIN_PASSWORD, SEED_PASSWORD env vars first)
+Run the seed script: `npm run seed` (demo passwords have defaults; override with ADMIN_EMAIL, ADMIN_PASSWORD, OPERATOR_PASSWORD, PENDING_PASSWORD, BUYER_PASSWORD)
