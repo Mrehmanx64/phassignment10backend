@@ -14,6 +14,7 @@ async function generate(system: string, message: string) {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(20000),
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
     body: JSON.stringify({ system_instruction: { parts: [{ text: system }] }, contents: [{ parts: [{ text: message }] }] }) }).catch(() => fail(502, 'AI is unavailable'));
+  if (!res.ok) console.error('Gemini error', env.GEMINI_MODEL, res.status, (await res.text()).slice(0, 500));
   if (!res.ok) fail(res.status === 429 ? 429 : 502, res.status === 429 ? 'AI limit reached. Try again later.' : 'AI is unavailable');
   const out: any = await res.json();
   return { reply: out.candidates?.[0]?.content?.parts?.map((p: any) => p.text).join('') || 'No answer. Try rephrasing.' };
