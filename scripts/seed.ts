@@ -206,11 +206,13 @@ async function seed() {
     await Order.updateOne(
       { _id },
       {
+        $set: {
+          image: batch!.image
+        },
         $setOnInsert: {
           batchId: batch!._id,
           batchTitle: title,
           cropName: name,
-          image: batch!.image,
           harvestDate: batch!.harvestDate,
           operatorEmail: batch!.operatorEmail,
           farmName: batch!.farmName,
